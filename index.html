@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frayd Client</title>
+<meta name="description" content="Frayd, a client-side Fabric mod for Minecraft 1.21.11. Download for macOS, Windows and Linux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+	--bg: #111111;
+	--panel: #171717;
+	--card: #1c1c1c;
+	--card-hover: #212121;
+	--line: #262626;
+	--line-strong: #333333;
+	--text: #ededed;
+	--muted: #9a9a9a;
+	--faint: #666666;
+	--accent: #f99214;
+	--accent-text: #161004;
+}
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-size: 15px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { width: min(1040px, 100% - 32px); margin: 0 auto; }
+
+header { padding: 88px 0 56px; text-align: center; }
+.wordmark { margin: 0; font-size: clamp(44px, 8vw, 64px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
+.repo { display: inline-block; margin-top: 18px; color: var(--muted); font-size: 14px; text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; transition: color 0.15s, border-color 0.15s; }
+.repo:hover { color: var(--text); border-color: var(--text); }
+.intro { margin: 28px auto 0; max-width: 680px; color: var(--muted); font-size: 17px; }
+.intro + .intro { margin-top: calc(17px * 1.6 * 2 / 3); }
+
+section { padding: 28px 0; }
+h2.title { margin: 0 0 16px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+
+.platforms { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.platform { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.platform-head { display: flex; align-items: center; gap: 12px; }
+.platform-head svg { width: 24px; height: 24px; fill: var(--text); }
+.platform-head h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.platform p { margin: 0; color: var(--muted); font-size: 14px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+.btn {
+	flex: 1 1 160px; display: inline-flex; align-items: center; justify-content: center;
+	height: 42px; padding: 0 18px; border-radius: 8px; text-decoration: none;
+	font-weight: 600; font-size: 14px; transition: background 0.15s, border-color 0.15s;
+}
+.btn.primary { background: var(--accent); color: var(--accent-text); }
+.btn.primary:hover { background: #ffa232; }
+.btn.outline { border: 1px solid var(--line-strong); color: var(--text); }
+.btn.outline:hover { border-color: #4a4a4a; background: var(--card); }
+.btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.modules-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+.cat-bar { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: 12px; }
+.cat-head { text-align: center; }
+.cat-head h3 { margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.cat-head h3 svg { width: 22px; height: 22px; color: var(--accent); }
+.cat-head p { margin: 2px 0 0; color: var(--faint); font-size: 13px; }
+.arrow {
+	width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line-strong);
+	background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer;
+	transition: color 0.15s, border-color 0.15s;
+}
+.arrow:hover { color: var(--text); border-color: #4a4a4a; }
+.arrow:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.arrow svg { width: 16px; height: 16px; }
+svg.stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.grid-wrap { margin-top: 20px; max-height: 400px; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: #333 transparent; }
+.grid-wrap::-webkit-scrollbar { width: 6px; }
+.grid-wrap::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.module { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; transition: background 0.15s, border-color 0.15s; }
+.module:hover { background: var(--card-hover); border-color: var(--line-strong); }
+.module h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.module p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.module.soon h4, .module.soon p { color: var(--faint); }
+.cat-foot { margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pill {
+	display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 8px;
+	border: 1px solid transparent; background: transparent; color: var(--muted);
+	font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: color 0.15s, background 0.15s;
+}
+.pill:hover { color: var(--text); background: var(--card); }
+.pill.active { color: var(--text); background: var(--card); border-color: var(--line-strong); }
+.pill.active svg { color: var(--accent); }
+.pill svg { width: 15px; height: 15px; }
+.progress { width: 220px; height: 2px; background: var(--line); border-radius: 1px; overflow: hidden; }
+.progress div { height: 100%; background: var(--accent); transition: width 0.2s ease, margin-left 0.2s ease; }
+
+.changelog { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+.empty { margin: 0; color: var(--faint); font-size: 14px; text-align: center; padding: 18px 0; }
+.release + .release { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.release-head { display: flex; align-items: baseline; gap: 10px; }
+.release-head h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.latest { font-size: 12px; font-weight: 600; color: var(--accent); }
+.tag { font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+.release-date { margin: 0 0 14px; color: var(--faint); font-size: 13px; }
+.entries { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.entry { display: grid; grid-template-columns: 72px 1fr; gap: 12px; font-size: 14px; }
+.kind { color: var(--faint); font-size: 12px; font-weight: 600; padding-top: 2px; }
+.kind.added { color: #4cb782; }
+.kind.changed { color: #6b9eff; }
+.kind.fixed { color: #d8b447; }
+.kind.removed { color: #e06464; }
+.kind.planned { color: #a98bf0; }
+
+.revision { position: fixed; top: 12px; left: 16px; z-index: 10; color: var(--faint); font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.02em; pointer-events: none; }
+
+footer { padding: 48px 0 64px; text-align: center; color: var(--faint); font-size: 13px; }
+
+@media (max-width: 860px) {
+	.grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+	header { padding: 56px 0 36px; }
+	.platforms { grid-template-columns: 1fr; }
+	.intro { font-size: 16px; }
+	.intro + .intro { margin-top: calc(16px * 1.6 * 2 / 3); }
+}
+@media (max-width: 520px) {
+	.grid { grid-template-columns: 1fr; }
+	.modules-panel, .changelog, .platform { padding: 18px; }
+	.cat-head h3 { font-size: 20px; }
+	.entry { grid-template-columns: 1fr; gap: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="revision" id="revision" title="Injector revision"></div>
+
+<header class="wrap">
+	<h1 class="wordmark">Frayd</h1>
+	<a class="repo" id="repo" target="_blank" rel="noopener">Click Here to visit the GitHub repo ⌝</a>
+	<p class="intro">A client-side Fabric mod for Minecraft 1.21.11. Use it as a normal mod, or inject it into a game that's already running.</p>
+	<p class="intro">What paid clients force your wallet for, all for the price of a one minute install.<br><span id="release"></span></p>
+</header>
+
+<main>
+	<section class="wrap" id="download">
+		<h2 class="title">Download</h2>
+		<div class="platforms">
+			<article class="platform">
+				<div class="platform-head">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+					<h3>macOS</h3>
+				</div>
+				<p>For the mod version, just download the jar and place it in your mods folder, the same file works for injection into an already running game.</p>
+				<div class="buttons">
+					<a class="btn primary" id="mac-jar" download>Download .jar</a>
+				</div>
+			</article>
+
+			<article class="platform">
+				<div class="platform-head">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+					<h3>Windows</h3>
+				</div>
+				<p>For the mod version, just download the jar and place it in your mods folder, for injection run the .exe, if SmartScreen or Windows Defender flags it, press More Info, and Run Anyway. This is to be expected.</p>
+				<div class="buttons">
+					<a class="btn outline" id="win-jar" download>Download .jar</a>
+					<a class="btn primary" id="win-exe" download>Download .exe</a>
+				</div>
+			</article>
+
+			<article class="platform">
+				<div class="platform-head">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="7" rx="4.2" ry="5"/><ellipse cx="12" cy="15.5" rx="6.5" ry="7"/><ellipse cx="12" cy="16" rx="4" ry="5.2" style="fill: var(--panel)"/><circle cx="10.4" cy="6.2" r="0.9" style="fill: var(--panel)"/><circle cx="13.6" cy="6.2" r="0.9" style="fill: var(--panel)"/><path d="M10.2 8.6h3.6L12 10.4z" style="fill: #F5A623"/><ellipse cx="8" cy="22.4" rx="3" ry="1.4" style="fill: #F5A623"/><ellipse cx="16" cy="22.4" rx="3" ry="1.4" style="fill: #F5A623"/></svg>
+					<h3>Linux</h3>
+				</div>
+				<p>For the mod version, just download the jar and place it in your mods folder, the same file works for injection into an already running game. StreamBypass needs an X11 session with a compositor.</p>
+				<div class="buttons">
+					<a class="btn primary" id="linux-jar" download>Download .jar</a>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section class="wrap" id="modules">
+		<h2 class="title">Modules</h2>
+		<div class="modules-panel">
+			<div class="cat-bar">
+				<button class="arrow" id="prev" aria-label="Previous category">
+					<svg class="stroke" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+				</button>
+				<div class="cat-head">
+					<h3 id="cat-title"></h3>
+					<p id="cat-sub"></p>
+				</div>
+				<button class="arrow" id="next" aria-label="Next category">
+					<svg class="stroke" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+				</button>
+			</div>
+			<div class="grid-wrap" id="grid-wrap">
+				<div class="grid" id="grid"></div>
+			</div>
+		</div>
+		<div class="cat-foot">
+			<div class="pills" id="pills" role="tablist" aria-label="Module categories"></div>
+			<div class="progress"><div id="progress"></div></div>
+		</div>
+	</section>
+
+	<section class="wrap" id="changelog">
+		<h2 class="title">Changelog</h2>
+		<div class="changelog" id="changelog-list"></div>
+	</section>
+</main>
+
+<footer class="wrap">Frayd is free software under the GPL-3.0 license. Not affiliated with Mojang or Microsoft.</footer>
+
+<script>
+const VERSION = "0.92.5";
+const REVISION = "t2";
+const RELEASE_LABEL = "PRE RELEASE";
+const GITHUB_URL = "https://github.com/michealalton9/frayd-sc";
+const FILES = {
+	jar: "downloads/frayd-" + VERSION + ".jar",
+	exe: "downloads/Frayd-Injector-" + VERSION + ".exe"
+};
+
+const CHANGELOG = [
+	{
+		version: "0.92.5 (Part Two)",
+		date: "December 11, 2026",
+		type: "Major",
+		entries: [
+			["Added", "Cosmetics (World): client-side cosmetics only you can see, one per category: Redeemer, Radio and Wings of Blood (Back; the wings flash red whenever a player dies), Blocky Scarf (B) and Scarf (B) (Shoulders), Traffic Cone (Head) and Great Sword (Gear)."],
+			["Added", "Full Player Models (Cosmetics): wear your own R6 .obj model, like a Roblox avatar, from the Full Player Models folder in your Frayd folder. It follows Minecraft's animations, supports one image per material, and its arm replaces your first-person hand."],
+			["Added", "DonutFinder (World): BaseFinder's DonutSMP mode is now its own module, with Hunt: dig down to Y -58 and tunnel, /rtp, or fly with an elytra to load new underground. RTP hunts can scout from a Freecam high above and orbit the best find, with a Skip key, and it keeps your player looking down so endermen leave you alone."],
+			["Added", "SusChunks (World): marks chunks with small signs a player was there: sideways or crafted deepslate, placed leaves, grown kelp and amethyst, dug shafts and tunnels, bedrock holes, and plants growing outside their biomes."],
+			["Added", "PlayerDi Esti (World): estimates which way a player or group went from what they left behind, and draws the trail plus sky tracers along each likely direction, splitting where a group split. Compare mode checks the terrain against the seed."],
+			["Added", "AutoMove: Trail Follow mode walks, boats and flies along PlayerDi Esti's estimated trail."],
+			["Added", "HandView (Render): move, scale and rotate each hand, lower the shield and fire, turn off hand bob, change swing speed, hide hands, smoother hand motion, a sword spin on hit, and an outline, fill, rainbow and fading afterimage around your arm and what it holds."],
+			["Added", "BetterTab (World): a bigger tab list with taller columns, highlights for you and your friends, exact ping and game modes. Ported from Meteor Client."],
+			["Added", "BlurBackground (Client): blurs the world behind inventories, chests, signs, books and the Frayd menu."],
+			["Added", "DIEDIEDIEDIE (Combat): a kill aura just for shulker bullets, either hitting them for you (Aura) or aiming at them so your clicks hit (Legit)."],
+			["Added", "BaseFinder and DonutFinder: Alert Sound Type (Ding, Wii, Grindr, Pupa V1 and V2, TF2, Luminescence and Macrochasmic) with Alert Volume, tracers to bases in render distance, and Box and Label Transparency."],
+			["Added", "StreamBypass panic switch: press Right Shift 5 times within a second to turn StreamBypass off."],
+			["Changed", "BaseFinder is more accurate: a chunk only counts as a base with storage, beds, valuables or several different kinds of signs, and new signals (farms, crafted deepslate, placed leaves, player blocks deep underground) catch small underground bases and farms."],
+			["Changed", "StreamBypass and the injector are now tested and working on Windows 10 and 11."],
+			["Changed", "Injector updated to revision t2."],
+			["Removed", "BaseFinder's DonutSMP mode, now DonutFinder. Your settings carry over."],
+			["Removed", "BaseFinder's griefed detection, which proved unreliable."],
+			["Planned", "Excavator and FastMine (Player), CameraTweaks (Render), and Atmosphere, Ambient Lighting, Motion Blur and Trails (World), all shown as coming soon."]
+		]
+	},
+	{
+		version: "0.92.5 (Part One)",
+		date: "December 8, 2026",
+		type: "Major",
+		entries: [
+			["Added", "Linux support, tested on Linux Mint. The jar works as a mod or injected, StreamBypass works on X11 with a compositor, and the injector picks the game you click on. On Linux, StreamBypass hides its visuals from window capture but not full-screen capture."],
+			["Added", "AutoMove (Movement): walks for you. Simple holds forward, Travel finds the fastest route to a destination and breaks or places blocks on the way, MovementBot heads for a structure, a SeedMap dot or coordinates and flies there with an elytra, and Border2Border sweeps a small world border so every chunk loads for base finding. It moves like a player, eats, avoids mobs and can use rockets, pearls, wind charges and a water bucket."],
+			["Added", "BaseFinder (World): finds chunks players have built in, dug out or spent time in. CleanSearch scores what you can see, DonutSMP adds tricks for servers that hide the underground, and Seeded compares the world against its seed. Finds are saved to the SeedMap, where you can mark them looted."],
+			["Added", "ToolSwitcher (Player): switches to the fastest tool in your hotbar while you mine, then back to what you held (or keeps it, in Stay)."],
+			["Added", "ToolTips (World): shulker box and container contents as a grid, filled maps as a picture, exact durability and food values."],
+			["Added", "AntiAFK (Player): small random moves now and then so you don't get kicked for being AFK, like looking around, stepping, jumping, sneaking or punching."],
+			["Added", "SpectatorAlert (Render): tells you when a player goes into or out of spectator mode, with a Spectator List HUD element."],
+			["Added", "Potion HUD and Armor HUD elements, under HUD > Show."],
+			["Added", "Language setting under ClickGui > Client > Interface: American English or Stupid Speak."],
+			["Added", "Kill Effects: Expiration Date, where the body ripples apart from where you hit it, darkens and fades into violet orbs."],
+			["Added", "ElytraFly: a Funny stupid setting that swaps your gliding pose for a tumbling star pose."],
+			["Added", "StructureESP: Flight Path, a line of rings in the sky leading to each structure, as an option next to the arcs. End cities with and without an elytra are now separate, and natural End Gateways can be found too."],
+			["Added", "StructureESP: Biome Check, which warns you and stops predicting when a dimension wasn't generated from the seed (like a reset Nether)."],
+			["Added", "SeedMap Viewer: a world border setting (detected or typed in), a UI scale slider, a detail slider, zooming much further out, and clicking the map to drop a marker."],
+			["Added", "Velocity: Ignore Shulker Levitation (on by default)."],
+			["Added", "/vclip and .vclip commands to teleport up or down through blocks. Ported from Meteor Client."],
+			["Added", "Script Sky Shade now comes with an End sky shader, end_sky.fsh."],
+			["Added", "DIEDIEDIEDIE (Combat), coming soon."],
+			["Fixed", "Kill Effects now plays on minigame servers like CubeCraft, which never let a player's health reach 0."],
+			["Fixed", "NoRender's Fog now also clears underwater fog."],
+			["Fixed", "StructureESP no longer shows or points to structures outside the world border."],
+			["Changed", "UI Move is now Client Ui Move. Its settings carry over."],
+			["Changed", "VanishESP is now SpectatorAlert."],
+			["Changed", "AutoBridger, AutoMove and AntiAFK keep running while a Frayd menu is open."],
+			["Changed", "StructureESP shows at most 6 structure types at once, the 3 closest of each, fading with distance."],
+			["Changed", "Injector updated to revision l2."],
+			["Planned", "New modules: Excavator, BetterTab (ported from Meteor Client) and FastMine."]
+		]
+	},
+	{
+		version: "0.89.2",
+		date: "December 6, 2026",
+		type: "Major",
+		entries: [
+			["Added", "AccuratePlace (Player): hold use and it places a block on every new spot your crosshair reaches, however fast you move, with no right-click delay or double placements. Ported from Accurate Block Placement Reborn."],
+			["Added", "/Search-Web <query>: a quick search right in chat. It answers math on the spot, checks the Minecraft Wiki, then Wolfram|Alpha (with your own key) and DuckDuckGo, skipping video and social sites. The answer fits in one chat message, with Click Here to open the full search."],
+			["Added", "Wolfram Key setting under ClickGui > Client > Search, for Search-Web's Wolfram|Alpha answers. It's never saved into presets."],
+			["Added", "VanishESP (Render), coming soon."],
+			["Added", "CleanSpeed (Movement): raises your top speed while keeping vanilla movement, so friction, ice, knockback and water pushes still work as normal. Ported from CheatUtils."],
+			["Added", "ElytraFly (Movement): fly with an elytra without rockets, either by steering with boosts or with creative-style flight, up to a max speed you set. Ported from CheatUtils."],
+			["Added", "Freecam: Interact From Camera (on by default). You can hit, break, use and place on whatever the camera is looking at, as long as it's within your player's reach. Your player never turns."],
+			["Added", "AimAssist: Target Last Hit. Once you hit a player, it only aims at them until they die or leave."],
+			["Added", "Current Cords HUD element: shows your own coordinates, or the camera's while Freecam is on."],
+			["Added", "New Player category, between Movement and Render, for modules that act for you: AccuratePlace, AirPlace, AutoBridger and AutoExp moved there, and ToolSwitcher is coming soon."],
+			["Added", "W-Tap (Movement): resets your sprint after every hit, yours or AutoAttack's, so each one deals sprint knockback, and backs off to keep your spacing. It only takes over W and S."],
+			["Added", "BoatFly (Movement): fly your boat where you look, jump to rise, sprint to sink. Ported from Meteor Client."],
+			["Added", "AutoExp (Player): throw one experience bottle and it keeps throwing the rest for you until you run out or switch slots."],
+			["Added", "RubberNotif (Client): tells you when the server pulls you back (rubberbanding) and how far."],
+			["Added", "NotMyFriendlies! (Client): a friends list. Players on it are never targeted by AimAssist or AutoAttack."],
+			["Added", "BlockRemover (World): makes the blocks you pick invisible, only for you. They're still there and still solid."],
+			["Added", "StructureESP (World): from the world's seed, highlights structures near you and points arcs around your crosshair to the closest ones you haven't looted. Structures you walk into are logged as looted."],
+			["Added", "SeedMap Viewer (World): a map of a seed's terrain, biomes and structures, with spawn, a coordinate locator, biome highlighting and your looted log."],
+			["Added", "Script Sky Shade (World): replaces the sky with a Shadertoy-style shader from your Frayd folder, wrapped around the world."],
+			["Added", "AutoMove (Movement), ToolTips and Fog (World), coming soon."],
+			["Fixed", "Ping HUD no longer sits at 0 or freezes on one number. Frayd now measures your ping itself, every second, and only falls back to the tab-list ping if the server never answers."],
+			["Fixed", "Applying a preset now always switches your keybinds to the preset's, even for presets saved before keybinds were stored."],
+			["Fixed", "ViewClip no longer makes caves and terrain disappear while the camera is inside blocks."],
+			["Changed", "Injector updated to revision y1."],
+			["Changed", "Modules that share a keybind now show one notification listing every module that key toggled, instead of only the last one."],
+			["Changed", "CleanSpeed now sits right under Speed in the Movement column."],
+			["Changed", "Opening a module's settings now replaces the module columns with its settings window. The back arrow or Esc takes you back."],
+			["Changed", "Coming-soon modules (shown with Show Stub) now stand out in a colour of their own."],
+			["Changed", "BlockESP and Light Overlay moved to Render."],
+			["Changed", "Auto Armor is now AutoArmor."],
+			["Changed", "AutoAttack swings as soon as the weapon is 90% charged, the point where crits and sweeps already count, and waits for the falling part of a jump to crit."],
+			["Changed", "AimAssist skips players lying low, like swimming, gliding or sleeping. Crawling players are still targeted."],
+			["Changed", "Reach's extra range is now capped at 3.5 blocks (it was 5)."],
+			["Removed", "AutoJump's JumpReset."],
+			["Planned", "New modules: Excavator, BetterTab (ported from Meteor Client) and FastMine."],
+			["Planned", "UI Move will be renamed to Client Ui Move. Its settings will carry over."]
+		]
+	}
+];
+
+const ICONS = {
+	Combat: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/>',
+	Movement: '<path d="M12 2v20"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="m5 9-3 3 3 3"/><path d="m9 5 3-3 3 3"/>',
+	Player: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+	Render: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+	World: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+	Client: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>'
+};
+
+const SOON = "Coming soon.";
+const MODULES = {
+	Combat: [
+		["AimAssist", "Smoothly pulls your aim toward the nearest player, like a controller's aim assist."],
+		["AttributeSwap", "Swaps items for a single tick so one hit gets the best of two items."],
+		["AutoArmor", SOON],
+		["AutoAttack", "Clicks for you whenever your crosshair is on a player or monster, with human-like timing."],
+		["AutoTotem", SOON],
+		["Bow AimAssist", SOON],
+		["Criticals", SOON],
+		["CrystalAssist", SOON],
+		["DIEDIEDIEDIE", "A kill aura just for shulker bullets: shoots them down before they reach you."],
+		["Hitboxes", SOON],
+		["Reach", "Lets you hit and reach blocks from further away."],
+		["Velocity", "Stops knockback, explosions, water, entities and fishing rods from moving you."]
+	],
+	Movement: [
+		["AirJump", "Lets you jump again while you're in the air."],
+		["AutoJump", "Keeps jumping for you. With Sword Awareness, it only jumps again after you land a crit, so you can crit again."],
+		["AutoMove", "Walks for you, finds the fastest route to a destination, or flies there with an elytra. Border2Border sweeps a whole world border for base finding, and Trail Follow follows PlayerDi Esti's trail."],
+		["BoatFly", "Turns your boat into a plane: fly where you look, jump to rise, sprint to sink. Ported from Meteor Client."],
+		["CleanSpeed", "Raises your top speed the vanilla way: you still speed up, slow down and take knockback like normal. Ported from CheatUtils."],
+		["ElytraFly", "Fly with an elytra without rockets. Ported from CheatUtils."],
+		["Flight", "Lets you fly, either with creative's smooth flight or at full speed instantly."],
+		["Jesus", "Walk on water, lava and powder snow."],
+		["NoFall", "Cancels fall damage."],
+		["Parkour", "Jumps by itself right at the edge of a block."],
+		["SafeWalk", "Stops you from walking off edges."],
+		["Speed", "Moves you at a set speed in the exact direction you press, instantly, and nothing can push you."],
+		["Sprint", "Always sprints, as if you were holding the sprint key."],
+		["Step", "Walk straight up a block without jumping, or a smarter auto jump."],
+		["Timer", SOON],
+		["Trident Boost", SOON],
+		["W-Tap", "Resets your sprint after every hit, yours or AutoAttack's, so each one deals sprint knockback, and backs off to keep your spacing. It only takes over W and S; strafing stays yours."]
+	],
+	Player: [
+		["AccuratePlace", "Holding use places a block on every new spot your crosshair reaches, however fast you move, with no right-click delay or double placements."],
+		["AirPlace", "Places a block where your crosshair is pointing, even in mid-air."],
+		["AntiAFK", "Makes small random moves now and then so you don't get kicked for being AFK."],
+		["AutoBridger", "Bridges for you by faking real key presses and timings."],
+		["AutoExp", "Throw one experience bottle and it keeps throwing the rest for you until you run out or switch slots."],
+		["Excavator", SOON],
+		["FastMine", SOON],
+		["ToolSwitcher", "Switches to the fastest tool in your hotbar while you mine, then back to what you held."]
+	],
+	Render: [
+		["CameraTweaks", SOON],
+		["BlockESP", "Highlights the blocks you pick, through walls, each with its own look."],
+		["BlockSelection", "A cleaner, customisable highlight on the block you're looking at."],
+		["EntityESP", "Highlights the mobs and entities you pick, through walls, each with its own look."],
+		["EyeFinder", "Shows where other players are looking."],
+		["FreeLook", "Look around freely in third person while your player keeps facing the same way."],
+		["Freecam", "Fly the camera around freely while your player stays put, and interact with what the camera sees within your reach."],
+		["Fullbright", "Lights everything up, even in caves and at night."],
+		["HandView", "Changes your first-person hands: position, scale and rotation per hand, lower shield and fire, no bob, swing speed, a sword spin and an outline around your arm."],
+		["HitChams", "Leaves a fading hologram of a player where you hit them, frozen in the pose they were in."],
+		["HitRange", "Rings around players that turn green when they're within your reach."],
+		["ItemLocator", "Marks dropped items with a beacon beam so they're easy to find."],
+		["Light Overlay", "Marks where monsters can spawn: a red X where they can, a green X where it's lit enough that they can't."],
+		["LogoutESP", "Marks where a player you were fighting logged out or left your render distance."],
+		["Nametags", "Bigger, clearer nametags with health, ping and gear."],
+		["NoRender", "Hides distracting effects and overlays, like fog, fire and weather."],
+		["PlayerESP", "Highlights other players, through walls."],
+		["PlayerTracer", "Draws a line from your crosshair to every player."],
+		["SpectatorAlert", "Tells you when a player goes into or out of spectator mode."],
+		["TimeChanger", "Sets your own time of day without changing the server's."],
+		["Trajectories", "Shows where arrows, pearls and other throwables will land."],
+		["ViewClip", "Lets the third-person camera pass through blocks."],
+		["Zoom", "Zooms the camera in. Scroll to zoom further in or back out."]
+	],
+	World: [
+		["3D Client UI", "Opens the menu floating in the world in front of you, so you can keep moving while you use it."],
+		["Ambient Lighting", SOON],
+		["Atmosphere", SOON],
+		["BaseFinder", "Finds chunks players have built in, dug out or spent time in."],
+		["BetterTab", "A bigger tab list with taller columns, highlights for you and your friends, and exact ping. Ported from Meteor Client."],
+		["BlockRemover", "Makes the blocks you pick invisible. Only for you: they're still there and still solid."],
+		["Cosmetics", "Wear client-side cosmetics, one per category, or your own full player model. Only you can see them."],
+		["DonutFinder", "BaseFinder for servers like DonutSMP that hide the underground, with a Hunt that digs, tunnels, uses /rtp or flies to find bases."],
+		["Fog", SOON],
+		["Kill Effects", "Plays a client-side effect on players you kill."],
+		["Motion Blur", SOON],
+		["PlayerDi Esti", "Estimates which way a player or group went from what they left behind, with sky tracers along each likely direction."],
+		["Script Sky Shade", "Replaces the sky with a Shadertoy-style .fsh from the shaders folder in your Frayd folder, wrapped all the way around the world."],
+		["SeedMap Viewer", "Opens a map of a seed's structures: drag to move, scroll to zoom, click a structure for its coordinates and looted status."],
+		["StructureESP", "Highlights structures near you and points to the closest ones you haven't looted, worked out from the world's seed."],
+		["SusChunks", "Marks chunks with small signs a player has been there, like crafted deepslate, grown kelp, dug shafts and tunnels."],
+		["ToolTips", "Better tooltips: shulker contents as a grid, maps as a picture, exact durability and food values."],
+		["Trails", SOON],
+		["Xray", "Hides every block except the ones you pick, so ores show through the ground."],
+		["Xray (Brute)", "Hides every block and shows where ores really generate, worked out from the world's seed."]
+	],
+	Client: [
+		["AntiHunger", "Uses up less hunger by hiding your jumps from the server."],
+		["BlurBackground", "Blurs the world behind inventories, chests, signs, books and the Frayd menu."],
+		["GuiMove", "Lets you keep walking with your inventory or a container open."],
+		["NoHack", "Turns every module off and hides the HUD until you turn it off again, then brings back everything that was on. Stays on through restarts."],
+		["NotMyFriendlies!", "Players on this list are never targeted by combat modules like AimAssist and AutoAttack."],
+		["OVERHEAT", "OVERHEAT-style parkour: dash, air jump, wall run, slide and bhop, with the HUD, sounds and camera effects."],
+		["RubberNotif", "Tells you when the server pulls you back (rubberbanding), like after moving too fast, and how far."],
+		["StreamBypass", "Renders all client UI, like toggles and the HUD, outside of the game so it never shows on stream."],
+		["Client Ui Move", "Lets you keep walking with the Frayd menu open."]
+	]
+};
+
+const CATEGORIES = Object.keys(MODULES);
+let current = 0;
+
+function icon(name) {
+	return '<svg class="stroke" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + "</svg>";
+}
+
+function escapeHtml(text) {
+	return text.replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+
+const MENU_AFTER = {"CleanSpeed": "Speed"};
+
+function placeAfter(list) {
+	Object.entries(MENU_AFTER).forEach(([moved, anchor]) => {
+		const from = list.findIndex(entry => entry[0] === moved);
+		if (from < 0 || !list.some(entry => entry[0] === anchor)) return;
+		const [entry] = list.splice(from, 1);
+		list.splice(list.findIndex(other => other[0] === anchor) + 1, 0, entry);
+	});
+	return list;
+}
+
+function menuOrder(a, b) {
+	const first = a[0][0].toLowerCase().localeCompare(b[0][0].toLowerCase());
+	if (first !== 0) return first;
+	if (a[0].length !== b[0].length) return a[0].length - b[0].length;
+	return a[0].localeCompare(b[0]);
+}
+
+function showCategory(index) {
+	current = (index + CATEGORIES.length) % CATEGORIES.length;
+	const name = CATEGORIES[current];
+	const list = placeAfter(MODULES[name].slice().sort(menuOrder));
+	document.getElementById("cat-title").innerHTML = icon(name) + escapeHtml(name);
+	document.getElementById("cat-sub").textContent = list.length + " modules · " + (current + 1) + " of " + CATEGORIES.length;
+	document.getElementById("grid").innerHTML = list.map(([title, description]) => {
+		const soon = description === SOON;
+		return '<article class="module' + (soon ? " soon" : "") + '"><h4>' + escapeHtml(title) + "</h4><p>" + escapeHtml(description) + "</p></article>";
+	}).join("");
+	document.getElementById("grid-wrap").scrollTop = 0;
+	document.querySelectorAll(".pill").forEach((pill, i) => {
+		pill.classList.toggle("active", i === current);
+		pill.setAttribute("aria-selected", i === current ? "true" : "false");
+	});
+	const bar = document.getElementById("progress");
+	bar.style.width = (100 / CATEGORIES.length) + "%";
+	bar.style.marginLeft = (100 / CATEGORIES.length * current) + "%";
+}
+
+function renderPills() {
+	document.getElementById("pills").innerHTML = CATEGORIES.map((name, i) =>
+		'<button class="pill" role="tab" data-index="' + i + '">' + icon(name) + escapeHtml(name) + "</button>").join("");
+	document.querySelectorAll(".pill").forEach(pill =>
+		pill.addEventListener("click", () => showCategory(Number(pill.dataset.index))));
+}
+
+function renderChangelog() {
+	const box = document.getElementById("changelog-list");
+	if (CHANGELOG.length === 0) {
+		box.innerHTML = '<p class="empty">Nothing here yet.</p>';
+		return;
+	}
+	box.innerHTML = CHANGELOG.map((release, i) =>
+		'<div class="release"><div class="release-head"><h3>v' + escapeHtml(release.version) + "</h3>"
+		+ (release.type ? '<span class="tag">' + escapeHtml(release.type) + "</span>" : "")
+		+ (i === 0 ? '<span class="latest">Latest</span>' : "") + '</div><p class="release-date">' + escapeHtml(release.date) + "</p>"
+		+ '<ul class="entries">' + release.entries.map(([kind, text]) =>
+			'<li class="entry"><span class="kind ' + escapeHtml(kind.toLowerCase()) + '">' + escapeHtml(kind) + "</span><span>" + escapeHtml(text) + "</span></li>").join("")
+		+ "</ul></div>").join("");
+}
+
+document.getElementById("revision").textContent = REVISION;
+document.getElementById("release").textContent = "Latest Release: v" + VERSION + " " + RELEASE_LABEL;
+document.getElementById("repo").href = GITHUB_URL;
+document.getElementById("mac-jar").href = FILES.jar;
+document.getElementById("win-jar").href = FILES.jar;
+document.getElementById("linux-jar").href = FILES.jar;
+document.getElementById("win-exe").href = FILES.exe;
+document.getElementById("prev").addEventListener("click", () => showCategory(current - 1));
+document.getElementById("next").addEventListener("click", () => showCategory(current + 1));
+document.addEventListener("keydown", event => {
+	if (event.target.closest("input, textarea")) return;
+	const panel = document.getElementById("modules").getBoundingClientRect();
+	if (panel.bottom < 0 || panel.top > window.innerHeight) return;
+	if (event.key === "ArrowLeft") showCategory(current - 1);
+	if (event.key === "ArrowRight") showCategory(current + 1);
+});
+renderPills();
+showCategory(0);
+renderChangelog();
+</script>
+</body>
+</html>
